@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Large datasets
+dataset/
+*.csv
+
+# Trained model files
+*.pkl
+
+# Reports
+reports/
+
+# Environment files
+.env
+
+# IDE
+.vscode/

@@ -1,0 +1,136 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #10121c;
+  color: white;
+  min-height: 100vh;
+}
+
+header {
+  text-align: center;
+  padding: 35px 15px;
+  background: #191d2b;
+  border-bottom: 2px solid #19d4e8;
+}
+
+header h1 {
+  color: #19d4e8;
+  margin-bottom: 10px;
+}
+
+header p {
+  color: #cccccc;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 35px auto;
+}
+
+.status {
+  text-align: center;
+  color: #43e69b;
+  margin-bottom: 25px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #202638;
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.card h3 {
+  color: #19d4e8;
+  margin-bottom: 15px;
+}
+
+.card p {
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.upload {
+  margin-top: 25px;
+  text-align: center;
+  padding: 35px 20px;
+}
+
+button {
+  background: #009fdb;
+  color: white;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 16px;
+  margin: 8px;
+}
+
+button:hover {
+  background: #007eaf;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.chart-card {
+  margin-top: 25px;
+  text-align: center;
+}
+
+.chart-container {
+  max-width: 450px;
+  margin: 20px auto;
+}
+
+#result {
+  margin-top: 25px;
+  line-height: 2;
+}
+
+.success {
+  color: #43e69b;
+}
+
+.error {
+  color: #ff7777;
+}
+
+.result-box {
+  background: #172e35;
+  border: 1px solid #19d4a5;
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 15px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #999999;
+}
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 23px;
+  }
+
+  .container {
+    width: 94%;
+  }
+}

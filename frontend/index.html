@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>AI Network Intrusion Detection System</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+
+  <body>
+    <header>
+      <h1>AI Network Intrusion Detection System</h1>
+      <p>Intelligent Network Attack Detection Dashboard</p>
+    </header>
+
+    <div class="container">
+      <h3 class="status">● System Active</h3>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Detection Model</h3>
+          <p>Random Forest</p>
+        </div>
+
+        <div class="card">
+          <h3>Total Records</h3>
+          <p id="totalRecords">0</p>
+        </div>
+
+        <div class="card">
+          <h3>BENIGN Records</h3>
+          <p id="benignCount" class="success">0</p>
+        </div>
+
+        <div class="card">
+          <h3>DDoS Attacks</h3>
+          <p id="attackCount" class="error">0</p>
+        </div>
+      </div>
+
+      <!-- CSV Upload Section -->
+
+      <div class="card upload">
+        <h2>Upload Network Dataset</h2>
+
+        <input type="file" id="dataset" accept=".csv" />
+
+        <br />
+
+        <button id="uploadButton" onclick="uploadDataset()">
+          Analyze Network Traffic
+        </button>
+
+        <br />
+
+        <a href="/download-report">
+          <button type="button">Download Prediction Report</button>
+        </a>
+
+        <div id="result"></div>
+      </div>
+
+      <!-- Chart Section -->
+
+      <div class="card chart-card">
+        <h2>Network Traffic Analysis</h2>
+
+        <div class="chart-container">
+          <canvas id="trafficChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Live Monitoring Section -->
+
+      <div class="card monitor-buttons">
+        <h2>Live Network Traffic Monitoring</h2>
+
+        <p>Monitor network packets from your selected Wi-Fi adapter.</p>
+
+        <button onclick="startMonitoring()">▶ Start Monitoring</button>
+
+        <button onclick="stopMonitoring()">■ Stop Monitoring</button>
+
+        <h3 id="monitorStatus">Monitoring: Stopped</h3>
+
+        <div class="monitor-info">
+          <h3>Total Captured Packets</h3>
+          <p id="packetCount">0</p>
+        </div>
+
+        <h3>Recent Network Packets</h3>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Source IP</th>
+                <th>Destination IP</th>
+                <th>Protocol</th>
+                <th>Packet Size</th>
+              </tr>
+            </thead>
+
+            <tbody id="packetTable">
+              <tr>
+                <td colspan="4">No packets captured yet</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <footer>AI-Based Network Intrusion Detection System</footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
