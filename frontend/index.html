@@ -7,7 +7,6 @@
     <title>AI Network Intrusion Detection System</title>
 
     <link rel="stylesheet" href="style.css" />
-
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   </head>
 
@@ -18,8 +17,9 @@
     </header>
 
     <div class="container">
-      <h3 class="status">● System Active</h3>
+      <h3 class="status">SYSTEM ACTIVE</h3>
 
+      <!-- Dashboard Cards -->
       <div class="cards">
         <div class="card">
           <h3>Detection Model</h3>
@@ -43,12 +43,10 @@
       </div>
 
       <!-- CSV Upload Section -->
-
       <div class="card upload">
         <h2>Upload Network Dataset</h2>
 
         <input type="file" id="dataset" accept=".csv" />
-
         <br />
 
         <button id="uploadButton" onclick="uploadDataset()">
@@ -65,7 +63,6 @@
       </div>
 
       <!-- Chart Section -->
-
       <div class="card chart-card">
         <h2>Network Traffic Analysis</h2>
 
@@ -75,23 +72,61 @@
       </div>
 
       <!-- Live Monitoring Section -->
-
       <div class="card monitor-buttons">
         <h2>Live Network Traffic Monitoring</h2>
 
         <p>Monitor network packets from your selected Wi-Fi adapter.</p>
 
-        <button onclick="startMonitoring()">▶ Start Monitoring</button>
-
-        <button onclick="stopMonitoring()">■ Stop Monitoring</button>
+        <button onclick="startMonitoring()">Start Monitoring</button>
+        <button onclick="stopMonitoring()">Stop Monitoring</button>
 
         <h3 id="monitorStatus">Monitoring: Stopped</h3>
 
+        <!-- DDoS Notification Settings -->
+        <div class="notification-settings">
+          <button
+            id="notificationButton"
+            onclick="requestNotificationPermission()"
+          >
+            Enable Browser Notifications
+          </button>
+
+          <p id="notificationStatus">Browser notifications are not enabled.</p>
+
+          <button id="soundToggleButton" onclick="toggleAlertSound()">
+            Alert Sound: ON
+          </button>
+        </div>
+
         <div class="monitor-info">
+          <div class="cards">
+            <div class="card">
+              <h3>Live BENIGN Count</h3>
+              <p id="liveBenignCount" class="success">0</p>
+            </div>
+
+            <div class="card">
+              <h3>Live DDoS Count</h3>
+              <p id="liveAttackCount" class="error">0</p>
+            </div>
+          </div>
+
+          <!-- DDoS Alert Message -->
+          <div
+            id="ddosAlert"
+            class="alert-box"
+            style="display: none"
+            role="alert"
+            aria-live="assertive"
+          >
+            DDoS ATTACK DETECTED! Suspicious network traffic found.
+          </div>
+
           <h3>Total Captured Packets</h3>
           <p id="packetCount">0</p>
         </div>
 
+        <!-- Recent Packets -->
         <h3>Recent Network Packets</h3>
 
         <div class="table-container">
@@ -100,14 +135,66 @@
               <tr>
                 <th>Source IP</th>
                 <th>Destination IP</th>
+                <th>Source Port</th>
+                <th>Destination Port</th>
                 <th>Protocol</th>
                 <th>Packet Size</th>
               </tr>
             </thead>
-
             <tbody id="packetTable">
               <tr>
-                <td colspan="4">No packets captured yet</td>
+                <td colspan="6">No packets captured yet</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Live Flow Details -->
+        <h3>Live Network Flow Details</h3>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Source IP</th>
+                <th>Destination IP</th>
+                <th>Source Port</th>
+                <th>Destination Port</th>
+                <th>Protocol</th>
+                <th>Total Packets</th>
+                <th>Total Bytes</th>
+                <th>ML Prediction</th>
+              </tr>
+            </thead>
+            <tbody id="flowTable">
+              <tr>
+                <td colspan="8">No flows detected yet</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+<!-- Prediction Alert History -->
+        <h3>Prediction Alert History</h3>
+
+        <a href="/download-alert-history" class="download-btn">
+          Download Alert History CSV
+        </a>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Date & Time</th>
+                <th>Source IP</th>
+                <th>Destination IP</th>
+                <th>Protocol</th>
+                <th>Prediction</th>
+              </tr>
+            </thead>
+
+            <tbody id="alertHistoryTable">
+              <tr>
+                <td colspan="5">No alerts recorded yet</td>
               </tr>
             </tbody>
           </table>
@@ -120,3 +207,4 @@
     <script src="script.js"></script>
   </body>
 </html>
+
