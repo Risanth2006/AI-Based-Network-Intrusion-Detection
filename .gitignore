@@ -12,3 +12,4 @@ reports/
 *-backup.*
 *_backup.*
 *.py.py
+.venv - Copy/
