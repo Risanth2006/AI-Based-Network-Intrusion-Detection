@@ -1,0 +1,104 @@
+\# Independent Model Testing Report
+
+\## AI Network Intrusion Detection System
+
+
+
+\### 1. Project Overview
+
+The AI Network Intrusion Detection System uses a Random Forest machine learning model to identify network traffic as BENIGN or DDoS.
+
+
+
+\### 2. Testing Objective
+
+The objective of this independent test is to evaluate how often the trained model incorrectly identifies legitimate BENIGN network traffic as DDoS.
+
+
+
+\### 3. Model Information
+
+\- Algorithm: Random Forest Classifier
+
+\- Model file: `backend/intrusion\_model.pkl`
+
+\- Number of input features: 78
+
+\- Class 0: BENIGN
+
+\- Class 1: DDoS
+
+
+
+\### 4. Independent Test Dataset
+
+\- Dataset: Wednesday-workingHours.pcap\_ISCX.csv
+
+\- Source: CIC-IDS2017 dataset
+
+\- Selected records: BENIGN traffic only
+
+\- Total BENIGN records tested: 440,031
+
+
+
+\### 5. Testing Results
+
+
+
+| Metric | Result |
+
+|---|---:|
+
+| Total BENIGN records | 440,031 |
+
+| Correctly predicted BENIGN | 439,793 |
+
+| Incorrectly predicted DDoS | 238 |
+
+| False Positive Rate | 0.0541% |
+
+| Correct BENIGN classification rate | 99.9459% |
+
+
+
+\### 6. Result Analysis
+
+The model correctly classified 439,793 legitimate BENIGN records.
+
+
+
+A total of 238 BENIGN records were incorrectly classified as DDoS.
+
+
+
+The observed False Positive Rate was 0.0541% on this independent BENIGN dataset.
+
+
+
+\### 7. Conclusion
+
+The independent BENIGN testing produced a low false-positive rate. This indicates that the model performed well at identifying legitimate traffic in this particular test dataset.
+
+
+
+However, this test evaluates only BENIGN traffic. It does not establish DDoS detection recall or overall real-world accuracy. Additional independent attack testing is required.
+
+
+
+\### 8. Disclaimer
+
+This project is developed for educational and research purposes. The results are based on the selected dataset and testing environment. They should not be interpreted as a guarantee of real-world network security performance.
+
+
+
+\---
+
+\*\*Project:\*\* AI Network Intrusion Detection System  
+
+\*\*Testing Type:\*\* Independent BENIGN False-Positive Testing  
+
+\*\*Algorithm:\*\* Random Forest Classifier
+
+
+
