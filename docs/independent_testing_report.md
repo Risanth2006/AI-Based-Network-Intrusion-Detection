@@ -101,4 +101,47 @@ This project is developed for educational and research purposes. The results are
 \*\*Algorithm:\*\* Random Forest Classifier
 
 
+### 9. Independent Attack Testing
+
+Dataset: Wednesday-workingHours.pcap_ISCX.csv
+
+Total attack records tested: 252,672
+
+| Prediction | Records |
+|---|---:|
+| Predicted as DDoS | 20 |
+| Predicted as BENIGN | 252,652 |
+| Total | 252,672 |
+
+Predicted DDoS percentage: 0.0079%
+
+### 10. Attack Testing Analysis
+
+The dataset contains DoS Hulk, DoS GoldenEye, DoS Slowloris, DoS Slowhttptest and Heartbleed attack records.
+
+The current model supports only BENIGN and DDoS classification.
+
+This test does not measure DDoS detection accuracy because the dataset contains different attack categories.
+
+### 11. Model Limitations
+
+- Supports only BENIGN and DDoS classification.
+- Does not separately identify other attack categories.
+- Further independent DDoS-specific testing is required.
+
+### 12. Future Improvements
+
+- Implement multi-class attack detection.
+- Train with diverse attack datasets.
+- Perform additional independent testing.
+- Improve model generalization.
+
+### 13. Final Conclusion
+
+The independent BENIGN test showed a False Positive Rate of 0.0541%.
+
+The exploratory attack test showed that the current binary model does not reliably identify other attack categories.
+
+The system is currently designed for BENIGN vs DDoS binary classification and requires further validation before real-world deployment.
+
 
