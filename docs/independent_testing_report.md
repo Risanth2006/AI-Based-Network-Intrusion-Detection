@@ -182,3 +182,37 @@ The model achieved 99.8807% accuracy on this held-out portion of the dataset.
 The training and testing records come from the same original Friday DDoS capture file. Therefore, this evaluation is a held-out split, not a fully independent evaluation using a separate network capture.
 
 Further validation using a different DDoS capture or dataset is required before making real-world performance claims.
+
+
+15. MONDAY CROSS-CAPTURE BENIGN VALIDATION
+
+15.1 Dataset Details
+
+Dataset: Monday-WorkingHours.pcap_ISCX.csv
+Testing Type: Cross-Capture BENIGN Validation
+Model: Random Forest Classifier
+
+15.2 Validation Results
+
+Total BENIGN Records: 529,918
+Correctly Predicted BENIGN: 529,335
+Incorrectly Predicted DDoS: 583
+
+False Positive Rate: 0.11%
+Correct BENIGN Classification Rate: 99.89%
+
+15.3 Result Analysis
+
+The trained model was evaluated using the Monday network traffic dataset, which represents a different capture from the training dataset.
+
+Out of 529,918 BENIGN records, 529,335 were correctly classified as BENIGN, while 583 were incorrectly classified as DDoS.
+
+The observed False Positive Rate was 0.11%.
+
+15.4 Conclusion
+
+The model demonstrated a low false positive rate during this cross-capture BENIGN validation.
+
+However, this test contains only BENIGN records and does not measure DDoS detection recall or overall classification accuracy.
+
+This result provides additional evidence of the model's ability to identify BENIGN traffic from a different network capture.
