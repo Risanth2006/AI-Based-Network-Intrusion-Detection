@@ -145,3 +145,40 @@ The exploratory attack test showed that the current binary model does not reliab
 The system is currently designed for BENIGN vs DDoS binary classification and requires further validation before real-world deployment.
 
 
+### 14. Held-Out DDoS Detection Testing
+
+**Dataset:** Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv
+
+**Testing Method:** Held-out testing using records after the first 100,000 rows.
+
+**Total Test Records:** 125,745
+
+#### Performance Metrics
+
+| Metric | Result |
+|---|---:|
+| Accuracy | 99.8807% |
+| Precision | 99.8729% |
+| Recall | 99.9027% |
+| F1 Score | 99.8878% |
+
+#### Confusion Matrix
+
+| Actual / Predicted | BENIGN | DDoS |
+|---|---:|---:|
+| BENIGN | 58,827 | 85 |
+| DDoS | 65 | 66,768 |
+
+#### Result Analysis
+
+The model correctly classified 58,827 BENIGN records and 66,768 DDoS records.
+
+It incorrectly classified 85 BENIGN records as DDoS and 65 DDoS records as BENIGN.
+
+The model achieved 99.8807% accuracy on this held-out portion of the dataset.
+
+#### Testing Limitation
+
+The training and testing records come from the same original Friday DDoS capture file. Therefore, this evaluation is a held-out split, not a fully independent evaluation using a separate network capture.
+
+Further validation using a different DDoS capture or dataset is required before making real-world performance claims.
